@@ -33,7 +33,7 @@ from typing import Any
 
 from core.config import Settings
 from core.i18n import detect_language
-from core.store import Store, utcnow
+from core.store import Store, sql_name, utcnow
 from core.templates import render_string
 
 import store_ext
@@ -331,7 +331,7 @@ def collect_landed_bookings(settings: Settings, store: Store) -> list[LandedBook
         pass
 
     for kind, (table, _, _) in _STORE_EXT_TABLES.items():
-        rows = store.db.execute(f"SELECT * FROM {table} ORDER BY created_at ASC").fetchall()
+        rows = store.db.execute(f"SELECT * FROM {sql_name(table)} ORDER BY created_at ASC").fetchall()
         for r in rows:
             row = dict(r)
             key = f"{kind}:{row['ref']}"
